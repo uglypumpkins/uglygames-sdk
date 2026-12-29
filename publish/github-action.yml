@@ -1,0 +1,24 @@
+# Uploads your game from GitHub. Every push to main goes to your test game; every tag such as v1.2.0 goes to the real one.
+# They are two games on the site, each with its own ID and upload token, so change the branches below as you like.
+#
+# Copy this to .github/workflows/publish.yml in your game's repo, next to a copy of publish.mjs. In the repo's settings add
+# the variables TEST_GAME_ID and REAL_GAME_ID, and the secrets TEST_UPLOAD_TOKEN and REAL_UPLOAD_TOKEN. A new build waits
+# on that game's page until you make it live.
+name: Publish to Ugly Games
+on:
+  push: { branches: [main], tags: ["v*"] }
+permissions: { contents: read }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with: { node-version: 24 }
+      # Build your game here if it needs it, for example:
+      # - run: npm ci && npm run build
+      - run: node publish.mjs dist
+        env:
+          UGLY_GAME_ID: ${{ vars[github.ref_type == 'tag' && 'REAL_GAME_ID' || 'TEST_GAME_ID'] }}
+          UGLY_UPLOAD_TOKEN: ${{ secrets[github.ref_type == 'tag' && 'REAL_UPLOAD_TOKEN' || 'TEST_UPLOAD_TOKEN'] }}
