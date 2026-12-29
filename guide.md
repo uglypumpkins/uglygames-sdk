@@ -222,7 +222,8 @@ how fast the game loads, where players come from, and what breaks. You don't hav
 
 ## Work as a team
 
-Open **Teams** in the menu to create a team, and send each person their own invite link. You can be in several teams.
+Open **Teams** in the menu to create a team, and send each person their own invite link, which works once.
+If they use an AI agent, **Copy message for their AI** gives you the link with instructions for that agent. You can be in several teams.
 
 | Role | Can |
 | --- | --- |
