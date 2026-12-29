@@ -12,6 +12,8 @@ claude mcp add --transport http ugly-games https://www.uglygames.net/mcp
 codex mcp add ugly-games --url https://www.uglygames.net/mcp
 ```
 
+Let it in through your browser, and it can create the game and upload it: type `/mcp` in Claude Code, or run `codex mcp login ugly-games`.
+
 Then ask: "Publish my game to Ugly Games. Use the ugly-games MCP server and call start_here first."
 
 The [guide](guide.md#connect-your-ai) has the steps for other agents.
