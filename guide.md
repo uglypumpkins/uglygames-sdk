@@ -23,7 +23,7 @@ To undo a release, open **Builds** and, under **Releases**, go back to an earlie
 ## Connect your AI
 
 Tell your AI agent to connect to our MCP server before the first upload. It then knows how to publish here, how to rate the game and where
-the SDK is. The server needs no account, and it can't see or change your games.
+the SDK is. Once you let it in, it can also create the game and upload it.
 
 | Agent | How |
 | --- | --- |
@@ -32,6 +32,14 @@ the SDK is. The server needs no account, and it can't see or change your games.
 | Gemini CLI | `gemini mcp add --transport http ugly-games https://www.uglygames.net/mcp` |
 | VS Code with Copilot | Save as `.mcp.json` in your game's folder: `{ "mcpServers": { "ugly-games": { "type": "http", "url": "https://www.uglygames.net/mcp" } } }` |
 | Another agent | Add a remote MCP server (HTTP) with the address `https://www.uglygames.net/mcp` |
+
+Then let it in. In Claude Code, type `/mcp`, choose **ugly-games** and then **Authenticate**. For Codex, run `codex mcp login ugly-games`.
+Your browser opens our site: sign in, choose what the agent may do and press **Allow**. The agent never sees your password, and there's no key to copy.
+
+- It can create games and upload builds. Making builds live and choosing who can play are off unless you tick them.
+- Press Allow only when you just told your own agent to sign in.
+- Your browser and the agent have to be on the same computer. An agent that can't sign in uses an [API key](#let-an-ai-agent-publish-for-you).
+- To stop it, open **API keys** and choose **Disconnect**. You sign it in again after 90 days, or after 30 days without using it.
 
 Then send it: "Publish my game to Ugly Games. Use the ugly-games MCP server and call start_here first."
 
@@ -64,7 +72,8 @@ A token can upload to one game, works for 90 days, and can't make a build live.
 
 ## Let an AI agent publish for you
 
-Open **API keys** in the menu, choose **Create API key** and tick what it may do. Leave **Make builds live** off if you want to
+An agent on your own computer can [sign in through your browser](#connect-your-ai), which needs no key. For a build system, or an agent that can't
+sign in, use an API key: open **API keys** in the menu, choose **Create API key** and tick what it may do. Leave **Make builds live** off if you want to
 look at each build first.
 
 ### Hand over the key safely
