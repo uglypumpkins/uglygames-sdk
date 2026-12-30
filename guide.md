@@ -257,6 +257,12 @@ If they use an AI agent, **Copy message for their AI** gives you the link with i
   description with what you do in the game.
 - **Godot:** export with threads off. **three.js and Phaser:** bundle the library.
 
+### The bar beside your game
+
+Every game has a bar of ours with **Full screen** and **Exit**, so yours doesn't need them. On a computer it's under the game, also in
+full screen. On a phone your game fills the screen beside it, so it's a little less tall than the screen, or less wide when the phone is
+held sideways. Exit ends the game right away and your game isn't told, so [save](#saves) as you go.
+
 ## Multiplayer
 
 Friends join a room from a link, and your rules run on our servers. You need no server of your own. Room codes, invite links,
