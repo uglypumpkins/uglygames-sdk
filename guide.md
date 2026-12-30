@@ -304,9 +304,9 @@ export function createRoom(room) {
 **2. Your game.** After loading the SDK:
 
 ```js
-const { invite } = await UglyGames.init(); // the code of the room the player was invited to, or null
+const { invite } = await UglyGames.init(); // the code of the room they come for, to play or to watch, or null
 const room = invite
-  ? await UglyGames.rooms.join(invite) // or .watch(code)
+  ? await UglyGames.rooms.join(invite) // or .watch(code), to look on
   : await UglyGames.rooms.create({ map: "ice" }); // room.options on the server
 showLink(room.invite); // a link for friends. room.code is the five letters, room.you is { id, name, watching }.
 room.on("message", (data) => draw(data));
@@ -319,6 +319,13 @@ room.send({ tap: true });
 - `room.ping` is the time to the server and back, in milliseconds. `room.leave()` gives up the place.
 - Players can send each other quick phrases, such as "Good game!", with the **Chat** button we add. Your game does nothing for it, and
   `contact` in your answers stays `none`.
+- **Open rooms:** a room is for friends with the link until the player who opened it picks **Open to anyone** in our bar. Then it's
+  listed on the site, and strangers join it as friends do. Your game does nothing for it. If your
+  answers say `contact: open`, because players can write or talk without a way to block and report, its rooms stay friends only.
+- **Watchers:** with `maxWatchers` above 0, an open room also gets a **Watch** button. Whoever presses it comes in with
+  `player.watching` true on the server and `room.you.watching` true in the game, even when your game calls `join`. `init()` says it
+  too, as `watching`. Show them the game without its controls, and send them only what everyone may see: never a hidden hand. They can't
+  chat, and nothing they do counts as a play or a score. Our page takes them out when the room ends.
 - The page shows the room's code and a button that copies the link. A reload brings the player back to the same place.
 - `join` can throw `missing` or `full`. `create` can throw `busy` when our servers have no room left, or `many`.
 - `closed` says why: `over`, or your own reason from `room.close`. Else `crashed` or `stuck` (your code failed), `lost`, `idle`
@@ -331,7 +338,7 @@ version they started with when you publish an update.
 A mistake in `onMessage` is logged and the room goes on. One anywhere else ends the room. An endless loop, or more than about
 160 MB of memory, ends all rooms of that game on the same machine.
 
-Not there yet: finding strangers to play with, rooms that outlive a restart, and rooms in the Godot add-on.
+Not there yet: rooms that outlive a restart, and rooms in the Godot add-on.
 
 ## Scores
 

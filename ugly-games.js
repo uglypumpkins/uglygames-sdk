@@ -286,8 +286,8 @@
 
   window.UglyGames = Object.freeze({
     /**
-     * { player: { alias, signedIn }, playId, seed, invite }. Call it once, when the game loads. invite is the code of the
-     * room the player was invited to, or null.
+     * { player: { alias, signedIn }, playId, seed, invite, watching }. Call it once, when the game loads. invite is the code of
+     * the room the player was invited to, or null. watching is true when they only came to look on in it.
      */
     init,
     /** { status: "best" | "kept" | "held" | "not_signed_in" } */
