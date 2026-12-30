@@ -265,8 +265,8 @@ held sideways. Exit ends the game right away and your game isn't told, so [save]
 
 ## Multiplayer
 
-Friends join a room from a link, and your rules run on our servers. You need no server of your own. Room codes, invite links,
-reconnecting and names are done for you. It works for fast games and for turn-based ones.
+Players join a room from a link, or from the site once its host opens it to anyone. Your rules run on our servers, so you need
+no server of your own. Room codes, invite links, reconnecting and names are done for you. It works for fast games and for turn-based ones.
 
 **1. Your rules.** Put one file named `room-server.js` at the top of the ZIP, next to `index.html`. Players can't download it.
 
